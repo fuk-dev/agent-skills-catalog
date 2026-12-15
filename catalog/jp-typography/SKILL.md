@@ -2,7 +2,7 @@
 name: jp-typography
 description: 和文サイトの改行崩れを「生成時に予防する」ための組版規約スキル。日本語は空白が無くどこでも改行できるため、放置すると「生成」/「AI」のように語が途中で割れ、「設計・」/「開発」のように複合語が中黒で割れ、鍵括弧の中身が行をまたぐ。ソース上で文の切れ目に改行を入れると半角スペースとして出力され和文の途中に空きができる。助詞が行頭に落ちて文節も割れる。本スキルは (A) 割ってはいけない語とその手法（whitespace-nowrap / WORD JOINER U+2060）、(B) word-break:auto-phrase + line-break:strict を初期構成に入れる・iOS Safari 未対応を BudouX の <wbr> で埋める・改行位置はデータ側に "\n" で持つ WrapText 方式・text-wrap:balance は使わない、(C) 多列化は lg 以降／カード余白は p-6 sm:p-8 等のレイアウト規約、(D) FAQ の回答は1行目を直接の答えにする・枠に入れる文は文字数上限を設ける（カード本文 1行18字・全5行）という原稿規約を提供する。Use this skill whenever building or editing a Japanese-language site: サイトの新規構築、コンポーネントへの文面流し込み、カード・見出し・FAQ の文言作成、または「改行がおかしい」「語が途中で割れる」「行頭に助詞が来る」「文字の間に変な空白がある」「スマホで文字がガタガタ」「◯行に収めて」「日本語タイポグラフィ」「fix Japanese wrapping」と言われたとき。原稿そのものの執筆・SEO 設計は content-production を併用する。
 metadata:
-  version: 1.4.1
+  version: 1.5.1
 ---
 
 # 和文タイポグラフィ規約スキル（jp-typography）
@@ -68,6 +68,7 @@ BudouX でビルド時に文節境界へ `<wbr>` を置き、`word-break: keep-a
 - **ビルド時のみ**。モデル 20.5KB もクライアント JS も成果物に載せない
 - `translateHTMLString()` は使わない（ZWSP U+200B が混入する）。`parse()` + 自前 `<wbr>`
 - `<wbr>` を構造化データ・`title`・`meta`・`alt`・`llms.txt` に入れない
+- **当てるのは見出し・FAQ の質問・短いリード・箇条書き・カード見出しまで。** 複数文の本文段落（特に狭い段組）には当てず、通常の折り返し + `text-wrap: pretty` にする（狭い枠で当てると行末が大きく不揃いになり、`overflow-wrap: anywhere` の緊急改行で「。」だけが行頭に落ちる）
 
 ## 規約 A〜D（正本: `references/rules.md`）
 
@@ -99,6 +100,7 @@ BudouX でビルド時に文節境界へ `<wbr>` を置き、`word-break: keep-a
 5. **和文テキストを要素内で改行する**（半角スペースとして出力される）
 6. **指摘された 1 箇所だけを直す**（同じ症状は他ページにもある。症状の性質は最初の 1 件で分かるので、その時点で全ページ分を一括で直す）
 7. **`md:grid-cols-3` / `md:grid-cols-4` で多列化する**（768px で 1 枚がモバイルより狭くなる）
+8. **複数文の本文段落に BudouX + `keep-all` を当てる**（狭い段組で行末が不揃いになり、「。」が行頭に落ちる禁則違反が出る。`references/fix-patterns.md` 0.4「当てる要素と当てない要素」）
 
 ## バージョン履歴
 
@@ -107,6 +109,10 @@ BudouX でビルド時に文節境界へ `<wbr>` を置き、`word-break: keep-a
 > 走査スクリプト、sibling skill 参照（`astro-base-theme` / `astro-theme-audit`）、
 > 人間との交渉（確認先の握り・承認取り）は削除ルールを適用して除外。
 > ルール詳細は本 repo の `UPSTREAM_SYNC.md` を参照。
+
+### v1.5.1 (2026-12-15) — upstream v1.4.2〜v1.5.1 を同期
+- upstream v1.4.2 の「BudouX の適用範囲」を採用: `fix-patterns.md` 0.4 に「当てる要素と当てない要素」を追加、本ファイルの BudouX 節と禁止事項 8 に反映（実測環境の名指しはエンジン系統の表現に汎用化）
+- upstream v1.5.0 / v1.5.1 の「納品前検査の中での位置」節は不採用（upstream の検査系 skill をブラウザ実測で順に回す運用が前提で、本 fork は予防のみを扱うため）。version 番号のみ upstream に合わせる
 
 ### v1.4.1 (2026-09-25) — fork 初版
 - upstream v1.4.1 の `references/rules.md` / `references/fix-patterns.md` を採用
