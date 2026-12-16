@@ -14,7 +14,7 @@
 - **Last synced from**: v1.3.4 (2026-08-13, SHA `f64c4084` = 予約ページの path を予約語化 / `/reservations/` 使用禁止。upstream PR #258)
 - **Synced at**: 2026-08-13
 - **前回**: v1.3.3 (2026-07-24, SHA `21234deb` = Content Collections の Astro 5 glob loader 正典化) / synced at 2026-07-27
-- **最終確認**: 2026-09-25 に upstream `3d47a80a` まで確認。`skills/content-production/` への変更は 0 件 (無変更)
+- **最終確認**: 2026-12-15 に upstream `6689c693` まで確認。`skills/content-production/` への変更は 0 件 (無変更)。前回確認は 2026-09-25 (`3d47a80a`)
 - **Tracking source**: 上記 git repo (2026-07-03 に zip 配布から切替済)
 
 ### 系統ズレメモ (履歴)
@@ -162,6 +162,7 @@ MA スコープ = **制作時のみ** (公開後の継続運用は対象外) の
 | 2026-07-17 | `5119a937` | v1.3.2 | upstream の名称統一追い掃除 (旧称「医療広告ガイドライン」→「医療広告等ガイドライン」) を同期。`references/writing-process.md` / `templates/ai-image-prompt-library.md` の各1箇所。名称のみで挙動不変。upstream で対象の `case-consent-form.md` は fork で削除済 (rule A)、`_design-notes.md` / `evals/` は fork 非収録のため対象外。SKILL.md version 1.3.1→1.3.2 |
 | 2026-08-13 | `f64c4084` | v1.3.4 | upstream PR #258「予約ページの path を予約語化」を同期。SKILL.md のみ。禁止事項に項目12 (`src/pages/reservations/` にページを置かない。`/reservations/` と `/reservations/<slug>` の URL は使わない。代替は `/reserve/`) を追加し、必須ページに「予約」を含む業種 (restaurant / salon / hospitality) の配置先も `/reserve/` に統一。upstream 併記の実装側正本パス (`astro-base-theme/.../part-0-common-spec.md` 0-9) は rule D で除外し規範本体のみ保持 (項目9・11 と同じ扱い)。SKILL.md version 1.3.3→1.3.4 |
 | 2026-09-25 | `3d47a80a` (確認のみ) | v1.3.4 | **content-production は無変更**。upstream の差分は新規 skill 3 本 (`hp-audit` / `jp-typography` / `design-audit`) と astro 系 skill の改修のみ。本 sync では `jp-typography` の予防部分を新規採用 (下記 `## jp-typography` 参照)、`hp-audit` / `design-audit` は不採用 (下記 `## 新規 skill の採用判定` 参照) |
+| 2026-12-15 | `6689c693` (確認のみ) | v1.3.4 | **content-production は無変更** (`f64c4084..6689c693` で 0 件)。upstream の差分は `jp-typography` v1.4.2〜v1.5.1 (下記 `## jp-typography` で同期)、新規 skill `cloudflare-security` (不採用。下記 `## 新規 skill の採用判定`)、および fork 非収録の astro 系・監査系 skill の改修のみ |
 
 ---
 
@@ -170,8 +171,9 @@ MA スコープ = **制作時のみ** (公開後の継続運用は対象外) の
 ### Source
 
 - **Origin**: `github.com/jirhigashi-sketch/claude-skills-repo` — `skills/jp-typography/` (mainline: `origin/main`)
-- **Last synced from**: v1.4.1 (2026-09-24, SHA `2a5f35e1`。upstream PR #272「納品前検査 4 段」で追加)
-- **Synced at**: 2026-09-25 (fork 初版)
+- **Last synced from**: v1.5.1 (2026-09-30, SHA `d0fb55f7`。2026-09-24 の上書き `2a5f35e1` で消えた本文の復元＋ v1.4.2 との統合)。upstream `6689c693` (2026-12-15) まで確認し、以降の変更なし
+- **Synced at**: 2026-12-15
+- **前回**: v1.4.1 (2026-09-24, SHA `2a5f35e1`。upstream PR #272「納品前検査 4 段」で追加) / synced at 2026-09-25 (fork 初版)
 - **Tracking source**: 上記 git repo
 
 ### 採用の方針: 予防だけを抽出する
@@ -228,6 +230,7 @@ grep -rniE "playwright|detect\.md|hp-audit|design-audit|astro-theme-audit|承認
 | Synced at | upstream SHA | upstream version | 備考 |
 |---|---|---|---|
 | 2026-09-25 | `2a5f35e1` | v1.4.1 | fork 初版。`rules.md` / `fix-patterns.md` を採用し rule A/D を適用。`detect.md` ・`scripts/` は不採用、SKILL.md は fork 側で新規書き下ろし (予防に絞る) |
+| 2026-12-15 | `d0fb55f7` | v1.5.1 | upstream v1.4.2 (`16ecfded`)「BudouX の適用範囲」を同期。`fix-patterns.md` 0.4 に「当てる要素と当てない要素」節を追加 (見出し・FAQ 質問・短いリード・箇条書きには当て、複数文の本文段落・狭い段組には当てず `text-wrap: pretty`)。upstream の実測注記「(Playwright)」は rule D の計測基盤パターンに該当するため「Chromium 系と WebKit 系の両エンジン」に汎用化。fork SKILL.md の BudouX 節と禁止事項 8 に反映。v1.5.0 / v1.5.1 (`d0fb55f7`) の「納品前検査の中での位置」節 (hp-audit → 本 skill → design-audit の検査チェーン、`docs/pre-delivery-audit-chain.md` 参照) は検出系の運用のため不採用。`rules.md` は upstream 側無変更。※ `2a5f35e1` の上書き事故は SKILL.md のみが対象で、fork が採用した `rules.md` / `fix-patterns.md` には影響なし (`2a5f35e1..d0fb55f7` の diff で確認)。version 番号のみ upstream 1.5.1 に合わせる |
 
 ---
 
@@ -242,6 +245,12 @@ upstream に skill が追加されたときの判定記録。**不採用の理�
 | `jp-typography` v1.4.1 | ✅ **部分採用** | 予防 (生成時規約) だけを抽出。上記 `## jp-typography` 参照 |
 | `hp-audit` v1.0.0 | ❌ **不採用** | 検査器が **skill の外** (`packages/hp-audit/`) にあり、skill ディレクトリとして自己完結しない (agentskills.io の前提から外れる)。検査本体は Chromium / WebKit / Firefox の 3 ブラウザ実測。`audit.config.json` を案件側に置く運用と、`jp-typography → design-audit → astro-theme-audit` への受け渡しチェーンが構造に組み込まれている |
 | `design-audit` v1.19.0 | ❌ **不採用** | Playwright で 360〜1440px × Chromium/WebKit の実測が前提。加えて Producer 免除 (waiver)・案件別台帳/中央台帳への記録・キャリブレーション再校正という**人手運用**が設計の中核 (guide 分類1)。※ `references/design-principles.md` (タイポグラフィ / カラー / 余白 / 整列 / 一貫性 / レスポンシブ / ビジュアル素材の原則集) は **browser 依存なしの craft** なので、将来デザイン系 skill を作るときの採用候補として記録しておく |
+
+### 2026-11-09 upstream PR #279「スクレイピング対策を制作フローに組み込む」 — 1 本追加
+
+| skill | 判定 | 理由 |
+|---|---|---|
+| `cloudflare-security` v1.0.0 | ❌ **不採用** | 本番 Cloudflare ゾーンの設定 (Bot Fight Mode / WAF / AI クローラーポリシー等) を API トークンで確認・変更する**公開作業の運用 skill** (upstream では `site-launch-ops` のプロセス 6 から呼ばれる)。本番通信に影響する変更でユーザーの明示指示が前提、トークン権限の手配も人手。検査スクリプト `scripts/cf-security.mjs` を `~/.claude/skills/` 配下のパスで実行する前提で、MA の制作スコープ (原稿・組版) の外。対になるコード側 (電話番号の JS 生成) も fork 非収録の `astro-base-theme` 0-13 が担当 |
 
 **判定の物差し**: MA に Playwright を持ち込まない方針のため、**実描画の計測を主動線とする skill は
 不採用**。ただし内部に browser 非依存の craft (原則集・生成時規約) を持つ場合は、その部分だけの
